@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meiyitangyang</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card: #ffffffcc;
+      --text: #1d1d1f;
+      --sub: #6e6e73;
+      --btn-bg: #ffffff;
+      --btn-text: #1d1d1f;
+      --btn-border: #d2d2d7;
+      --btn-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      --btn-hover-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --dot-color: #e0e0e0;
+    }
+    body.dark {
+      --bg: #0a0a0a;
+      --card: #1c1c1ecc;
+      --text: #f5f5f7;
+      --sub: #98989d;
+      --btn-bg: #1c1c1e;
+      --btn-text: #f5f5f7;
+      --btn-border: #3a3a3c;
+      --btn-shadow: 0 1px 3px rgba(0,0,0,0.4);
+      --btn-hover-shadow: 0 4px 20px rgba(255,255,255,0.08);
+      --dot-color: #333;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s, color 0.3s;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* animated dots background */
+    .dots {
+      position: fixed; inset: 0; z-index: 0;
+      background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+      background-size: 30px 30px;
+      pointer-events: none;
+    }
+
+    .card {
+      position: relative; z-index: 1;
+      background: var(--card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: 48px 36px 40px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    .avatar {
+      width: 96px; height: 96px;
+      border-radius: 50%;
+      background: var(--gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 40px;
+      color: white;
+      box-shadow: 0 8px 24px rgba(102, 126, 234, 0.35);
+    }
+
+    h1 {
+      font-size: 24px; font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+    }
+
+    .bio {
+      font-size: 14px; color: var(--sub);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .links { display: flex; flex-direction: column; gap: 12px; }
+
+    .link-btn {
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 20px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: 1px solid var(--btn-border);
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 15px; font-weight: 500;
+      transition: all 0.2s ease;
+      box-shadow: var(--btn-shadow);
+    }
+    .link-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--btn-hover-shadow);
+    }
+    .link-btn .icon { font-size: 20px; flex-shrink: 0; width: 28px; text-align: center; }
+    .link-btn .arrow { margin-left: auto; color: var(--sub); font-size: 14px; }
+
+    .socials {
+      display: flex; justify-content: center; gap: 16px;
+      margin-top: 28px;
+    }
+    .socials a {
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 12px;
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 18px;
+      transition: all 0.2s;
+    }
+    .socials a:hover { transform: translateY(-2px); box-shadow: var(--btn-hover-shadow); }
+
+    .theme-toggle {
+      position: fixed; top: 20px; right: 20px; z-index: 10;
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .theme-toggle:hover { transform: scale(1.05); }
+
+    .footer {
+      margin-top: 24px;
+      font-size: 12px; color: var(--sub);
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 36px 24px 32px; }
+      .avatar { width: 80px; height: 80px; font-size: 34px; }
+      h1 { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dots"></div>
+
+  <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">🌓</button>
+
+  <div class="card">
+    <div class="avatar">🍚</div>
+    <h1>Meiyitangyang</h1>
+    <p class="bio">一个普通的干饭人 🍚<br>写写代码，折腾折腾小玩意</p>
+
+    <div class="links">
+      <a class="link-btn" href="https://notion-next-khaki-chi.vercel.app" target="_blank">
+        <span class="icon">📝</span> 博客
+        <span class="arrow">→</span>
+      </a>
+      <a class="link-btn" href="https://github.com/Meiyitangyang" target="_blank">
+        <span class="icon">💻</span> GitHub
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <div class="socials">
+      <a href="https://github.com/Meiyitangyang" target="_blank" title="GitHub">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+      </a>
+    </div>
+
+    <p class="footer">© 2025 Meiyitangyang</p>
+  </div>
+
+  <script>
+    const html = document.documentElement;
+    // follow system preference on first visit
+    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      html.classList.add('dark');
+    }
+    function toggleTheme() {
+      html.classList.toggle('dark');
+    }
+  </script>
+</body>
+</html>
